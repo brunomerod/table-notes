@@ -1,0 +1,158 @@
+# Table Notes — default configuration
+# ---------------------------------------------------------------------------
+# Copy this file to one of:
+#     $XDG_CONFIG_HOME/table-notes/config
+#     ~/.config/table-notes/config        (when XDG_CONFIG_HOME is unset)
+#     /etc/table-notes/config             (system-wide, lowest priority)
+#
+# Format: one `key = value` per line. Lines starting with '#' or ';' are
+# comments. Unknown keys are ignored (forward-compatible). All values below are
+# shown at their built-in defaults — uncomment and edit to override.
+# ===========================================================================
+
+# --- Layout ----------------------------------------------------------------
+
+# Inner spacing between a cell's edge and its text. Left/right are spaces;
+# top/bottom are blank lines. CSS-style — a single number applies to all sides,
+# or give a bracketed list (clockwise from top, same rules as CSS padding):
+#   cell-padding = 2             # all four sides
+#   cell-padding = [1, 4]        # 1 top & bottom, 4 left & right
+#   cell-padding = [1, 4, 2]     # 1 top, 4 left & right, 2 bottom
+#   cell-padding = [1, 4, 2, 6]  # top, right, bottom, left
+# Row height is (top + bottom + content lines), so large vertical values make
+# tall rows. (default: 2 on all sides)
+cell-padding = 2
+
+# Default width (in characters) for columns without their own saved width.
+# Live per-column resizing: Ctrl-h (narrower) / Ctrl-l (wider); per-column
+# widths are persisted inside ODS files (not CSV).
+#default-col-width = 50
+
+# font / font-size are accepted for forward-compatibility but NOT honoured —
+# a terminal app cannot control font family or pixel size (the terminal owns
+# them). Listed only for completeness.
+#font      =
+#font-size = 0
+
+# --- Colours (pure 24-bit hex) ---------------------------------------------
+# Every colour is a "#rrggbb" value, applied as TRUE colour when your terminal
+# supports redefinable colours (most modern ones do: kitty, alacritty, foot,
+# wezterm, recent xterm). There is NO palette-name mapping — what you write is
+# what you get. Use the special value "default" to keep the terminal's own
+# colour for that surface.
+#
+# Each line below shows the BUILT-IN DEFAULT, commented out — so you can see the
+# current colour. Uncomment a line and change the value to override it.
+
+# Sheet (cell area)
+#sheet-background              = #1e1e1e
+#font-colour                   = #d4d4d4
+
+# Column-header row (A, B, C, ...)
+#column-header-background      = #393939
+#column-header-font-colour     = #d4d4d4
+
+# Line-number gutter
+#line-number-background        = #2a2a2a
+#line-number-font-colour       = #888888
+
+# Highlighted (active) cell
+#highlighted-cell-background   = #264f78
+#highlighted-cell-font-colour  = #ffffff
+#highlighted-cell-bold         = false
+
+# Status / mode bar (bottom line)
+#status-bar-background         = #393939
+#status-bar-font-colour        = #d4d4d4
+
+# --- Column separators -----------------------------------------------------
+# A thin vertical divider drawn in the gap between columns.
+#column-separator        = hidden       # hidden | shown
+#column-separator-char   = |            # any single glyph (e.g.  |  or  │ )
+#column-separator-colour = #000000
+
+# ===========================================================================
+# [keymap] — rebind NORMAL-mode keys (editable!)
+# ===========================================================================
+# Lines below a "[keymap]" header are  `action = key`.  Bind any of these
+# actions to any key; a key already used by a default binding is overridden.
+# Multiple keys may map to the same action (repeat the line with another key).
+#
+# Actions:
+#   left right up down        move the cursor
+#   row-start row-end         first / last column of the row
+#   goto-top goto-bottom      first / last row
+#   edit                      start editing the current cell
+#   clear-cell                clear the current cell
+#   col-wider col-narrower    change column width
+#   command                   open the ':' command line
+#   undo redo                 undo / redo the last cell change(s)
+#   paste                     paste the yanked cell
+#   search                    open the '/' search line
+#   search-next search-prev   jump to next / previous match
+#
+# Key syntax:  a single character (i, x, $),  a named key
+#   (enter return esc space tab backspace del left right up down home end),
+#   or a control combo (ctrl-l / c-l / ^l).
+#
+# These are the built-in defaults — uncomment to change them:
+#[keymap]
+#left         = h
+#right        = l
+#up           = k
+#down         = j
+#down         = enter
+#row-start    = 0
+#row-end      = $
+#goto-bottom  = G
+#edit         = i
+#clear-cell   = x
+#col-wider    = ctrl-l
+#col-narrower = ctrl-h
+#command      = :
+#undo         = u
+#redo         = ctrl-r
+#paste        = p
+#search       = /
+#search-next  = n
+#search-prev  = N
+# Note: `gg` (goto-top), `dd` (cut = yank+clear) and `yy` (yank) are fixed
+# two-key sequences and are not remappable here. INSERT/COMMAND-mode keys are
+# fixed too (see below).
+
+# ===========================================================================
+# Reference — fixed bindings (not configurable)
+# ===========================================================================
+# INSERT mode (editing a cell)
+#   <text>                 insert characters
+#   Enter                  commit, move to the cell below, keep editing
+#   Alt+Enter              insert a newline inside the cell (multi-line)
+#   Esc                    commit in place, return to NORMAL
+#   Backspace / Del        delete before / at the cursor
+#   Ctrl-w                 delete the word before the cursor
+#   Left / Right           move the insertion point
+#
+# NORMAL mode (notable defaults)
+#   u  /  Ctrl-r           undo / redo cell changes
+#   yy  /  dd  /  p        yank cell / cut cell / paste cell
+#   /pattern  then  n / N  search; jump to next / previous match
+#
+# COMMAND mode (after ':')
+#   :w [file]              save (to file if given, else current file)
+#   :q                     quit (refuses if there are unsaved changes)
+#   :q!                    quit, discarding changes
+#   :wq  /  :x             save and quit
+#   :e <file>              open a file (.ods or .csv)
+#   :e! <file>             open a file, discarding unsaved changes
+#   :export <file>         export a lossy view by extension: .json (triplet
+#                          [[1,"A","foo"],...]) or .html (a <table>)
+#
+# Command-line invocation:
+#   table-notes [-a|--at <cell>] [file.ods | file.csv]
+#   -a, --at <cell>        open with the cursor at an A1-style cell (e.g. B3)
+#
+# Headless (no UI; prints JSON to stdout, for scripting/verification):
+#   table-notes -ne   | --non-empty-cells   <file>   -> [[1,"A","foo"],...]
+#   table-notes -nec  | --non-empty-columns <file>   -> ["A","HHZ"]
+#   table-notes -nel  | --non-empty-lines   <file>   -> [1,1000]
+#   table-notes -i    | --insert <cell> <text> <file>  set a cell, save file
